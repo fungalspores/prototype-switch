@@ -3,7 +3,7 @@
 # renderer: prototype2-nx native renderer (nfsmw-nx -> project8-sw -> Mercs2-NX -> Prototype 2).
 # GPL-3.0-or-later (the native renderer is GPL-3.0).
 cmake_minimum_required(VERSION 3.25)
-project(prototype VERSION 0.2.0 LANGUAGES C CXX)
+project(prototype VERSION 1.5.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -65,7 +65,7 @@ set_source_files_properties("${GEN}/prototype_register.cpp"
 foreach(t prototype prototype_recomp)
     target_compile_options(${t} PRIVATE -ffp-contract=off -fno-strict-aliasing)
 endforeach()
-rexglue_switch_add_nro(prototype NAME "Prototype" AUTHOR "fungalspores" VERSION "1.4.0" ICON "${CMAKE_CURRENT_SOURCE_DIR}/icon.jpg")
+rexglue_switch_add_nro(prototype NAME "Prototype" AUTHOR "fungalspores" VERSION "1.5.0" ICON "${CMAKE_CURRENT_SOURCE_DIR}/icon.jpg")
 target_link_options(prototype PRIVATE "LINKER:--wrap=bqQueueBuffer")
 
 # Profile-guided optimization (after Prototype 2 NX switch/CMakeLists.txt, WORKLOG #126/#127).

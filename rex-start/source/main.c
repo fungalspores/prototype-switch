@@ -4,12 +4,12 @@
  * A game's icon on the HOME menu is an NSP forwarder that loads this NRO with the path
  * of the port to run. It shows the game's name and waits five seconds: press nothing
  * and the game starts exactly as before, press Plus and its settings open. Whatever is
- * changed is written into the port's own TOML next to its NRO (prototype2.toml for
- * prototype2.nro) and then the run is handed over to the port.
+ * changed is written into the port's own TOML next to its NRO (prototype.toml for
+ * prototype.nro) and then the run is handed over to the port.
  *
- *   argv[1]  sdmc:/switch/prototype2-nx/prototype2.nro
- *   edits    sdmc:/switch/prototype2-nx/prototype2.toml
- *   loads    sdmc:/switch/prototype2-nx/prototype2.nro
+ *   argv[1]  sdmc:/switch/prototype-nx/prototype.nro
+ *   edits    sdmc:/switch/prototype-nx/prototype.toml
+ *   loads    sdmc:/switch/prototype-nx/prototype.nro
  *
  * The keys offered are chosen by the TOML itself: only keys already in the file are
  * shown (a key the port does not know is a setting that silently does nothing), with
@@ -42,22 +42,12 @@ typedef struct
 
 static const option options[] =
 {
-    /* Only the resolution: the one setting that changes what you get on screen. */
-    { "prototype2", "p2_render_width", "Разрешение", "Resolution",
-      "Внутреннее, растягивается на экран. Меньше — быстрее и холоднее, но мыльнее.",
-      "Internal, scaled to the screen. Lower is faster and cooler but softer.",
-      { "640", "800", "960", "1200", NULL },
-      { "640x352", "800x448", "960x544", "1200x672", NULL }, "800" },
-    { "prototype", "proto_render_width", "Разрешение", "Resolution",
-      "Внутреннее, растягивается на экран. Меньше — быстрее и холоднее, но мыльнее.",
-      "Internal, scaled to the screen. Lower is faster and cooler but softer.",
-      { "640", "720", "960", "1280", NULL },
-      { "640x352", "720x400", "960x544", "1280x720", NULL }, "720" },
-    { "shd", "shd_render_width", "Разрешение", "Resolution",
-      "Внутреннее, растягивается на экран. Меньше — быстрее и холоднее, но мыльнее.",
-      "Internal, scaled to the screen. Lower is faster and cooler but softer.",
-      { "640", "960", "1280", NULL },
-      { "640x360", "960x540", "1280x720", NULL }, "640" },
+    /* Only the NPC density: the one setting that changes how alive the city is. */
+    { "prototype", "proto_npc_density", "Количество NPC", "NPC density",
+      "Плотность пешеходов и машин. Меньше — быстрее и стабильнее, больше — живее.",
+      "Pedestrian and traffic density. Lower is faster and steadier, higher is livelier.",
+      { "0.0", "0.05", "0.10", "0.25", "0.50", NULL },
+      { "выключено", "5%", "10%", "25%", "50%", NULL }, "0.10" },
 };
 
 #define OPTION_COUNT ((int)(sizeof(options) / sizeof(options[0])))
@@ -303,8 +293,8 @@ static void draw_waiting( int seconds_left )
     draw_bar( 0, 0, 1280, 6, RED );
     draw_middle( 250, 44, WHITE, game_name );
     draw_middle( 292, 22, GREY, "Nintendo Switch · ReXGlue" );
-    draw_middle( 400, 32, RED, "Нажмите + — настройки игры" );
-    draw_middle( 438, 24, GREY, "Press + for settings" );
+    draw_middle( 400, 32, RED, "Нажмите + — количество NPC" );
+    draw_middle( 438, 24, GREY, "Press + for NPC density" );
     snprintf( line, sizeof(line), "Запуск через %d   ·   starting in %d", seconds_left, seconds_left );
     draw_middle( 530, 24, GREY, line );
     draw_channel();

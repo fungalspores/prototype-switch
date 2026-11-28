@@ -1,6 +1,6 @@
 #!/bin/sh
-# Builds rex-start.nro, the settings screen shown before Prototype and Prototype 2.
-# Needs devkitA64 + libnx + FreeType/HarfBuzz/libpng from devkitPro portlibs (switch).
+# Builds rex-start.nro, the settings screen shown before Prototype.
+# Needs devkitA64 + libnx + FreeType/Harbuzz/libpng from devkitPro portlibs (switch).
 # Output: rex-start.nro next to this script. Copy it to sdmc:/switch/rex-start.nro.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -8,10 +8,12 @@ DEVKITPRO="${DEVKITPRO:-/opt/devkitpro}"
 export DEVKITPRO
 export PATH="$DEVKITPRO/devkitA64/bin:$DEVKITPRO/tools/bin:$PATH"
 PL="$DEVKITPRO/portlibs/switch"
+VER=1.5.0
 ARCH="-march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE"
 CF="$ARCH -O2 -ffunction-sections -fdata-sections -I$DEVKITPRO/libnx/include -I$PL/include -I$PL/include/freetype2 -I$HERE/source -Wno-unused-variable"
 OBJ="$(mktemp -d)"
 cd "$HERE"
+nacptool --create "Prototype" "fungalspores" "$VER" rex-start.nacp
 for f in source/main.c source/draw.c; do
     aarch64-none-elf-gcc $CF -c "$f" -o "$OBJ/$(basename "$f" .c).o"
 done

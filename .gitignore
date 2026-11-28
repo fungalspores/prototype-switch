@@ -4,6 +4,7 @@
 *.nsp
 assets/
 build/
+forwarder/loader
 forwarder/loader/
 game/
 game_root/

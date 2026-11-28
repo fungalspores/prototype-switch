@@ -108,3 +108,38 @@ for f in files:
     else:
         print('render size hook already present')
     break
+
+# 3. Ambient NPC density. The game writes fixed ambient peds/vehicles and max-ambient
+#    constants in six generated files. Route all of them through proto_npc_density()
+#    (src/proto_npc.cpp, default 0.10) so the settings screen can expose one value.
+_npc_decl = 'extern "C" float proto_npc_density();\n'
+_npc_files = {
+    'prototype_recomp.23.cpp': 1,
+    'prototype_recomp.99.cpp': 1,
+    'prototype_recomp.120.cpp': 1,
+    'prototype_recomp.78.cpp': 5,
+    'prototype_recomp.105.cpp': 3,
+    'prototype_recomp.137.cpp': 1,
+}
+for name, expected in _npc_files.items():
+    p = GEN / name
+    s = p.read_text(encoding='utf-8', errors='replace')
+    if _npc_decl not in s:
+        marker = '#include "prototype_funcs.'
+        i = s.find(marker)
+        if i < 0:
+            sys.exit('include not found in ' + name)
+        j = s.find('\n', i) + 1
+        s = s[:j] + _npc_decl + s[j:]
+    before = s.count('temp.f32 = 0.10f;') + s.count('ctx.f1.f64 = 0.10;') + s.count('ctx.f2.f64 = 0.10;') + \
+             s.count('ctx.f3.f64 = 0.10;') + s.count('ctx.f0.f64 = 0.10;')
+    s = s.replace('temp.f32 = 0.10f;', 'temp.f32 = proto_npc_density();')
+    s = s.replace('ctx.f1.f64 = 0.10;', 'ctx.f1.f64 = proto_npc_density();')
+    s = s.replace('ctx.f2.f64 = 0.10;', 'ctx.f2.f64 = proto_npc_density();')
+    s = s.replace('ctx.f3.f64 = 0.10;', 'ctx.f3.f64 = proto_npc_density();')
+    s = s.replace('ctx.f0.f64 = 0.10;', 'ctx.f0.f64 = proto_npc_density();')
+    if s.count('proto_npc_density();') != expected + 1:
+        sys.exit(f'npc density replacements in {name}: expected {expected}, got {s.count("proto_npc_density();") - 1}')
+    p.write_text(s, encoding='utf-8', newline='\n')
+    print(f'npc density hook inserted in {name} ({expected} sites)')
+

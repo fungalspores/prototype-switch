@@ -1,9 +1,11 @@
-# PROTOTYPE / Nintendo Switch - 1.4.0 (free, t.me/fspores)
+# PROTOTYPE / Nintendo Switch - 1.5.0 (free, t.me/fspores)
 # ReXGlue port; SDK masseffect-nx + prototype2-nx patch; native renderer from prototype2-nx (penettrator).
 # user_language: 12 = Russian, 1 = English (depends on your copy of the game).
+# proto_npc_density: 0.10 is the measured Switch default; 0.25 costs about 4 FPS of median frame rate.
 p2_renderer = "native"
 render_target_path_vulkan = "fsi"
 user_language = 12
+proto_npc_density = 0.10
 
 # Native renderer: the values Prototype 2 0.1.0 ships with (same engine).
 p2_native_msaa = false
@@ -26,6 +28,7 @@ p2_native_sampled_min_bytes = 16384
 p2_native_max_anisotropy = 1
 p2_native_texture_lod_bias = 0.0
 p2_native_async_present = false
+p2_native_halfres_auto = false
 present_effect = "fsr"
 # Internal render size (1280x720 = the game's own), scaled to the screen with present_effect.
 proto_render_width = 720
