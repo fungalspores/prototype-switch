@@ -62,8 +62,8 @@ The code is recompiled from one specific `default.xex`; other editions may not s
 
 | Setting | Default | |
 |---|---:|---|
-| `proto_npc_density` | 0.10 | ambient NPC density, 0.0 to 1.0 |
 | `proto_render_width` x `_height` | 720x400 | internal resolution, 640 to 1280 |
+| `proto_npc_density` | 0.10 | ambient NPC density, 0.0 to 1.0 |
 | `p2_native_shadow_max_cascades` | 2 | shadow cascades (4 = the game's own) |
 | `p2_min_frame_vblanks` | 1 | 60 Hz cap (2 = exactly 30 FPS) |
 | `user_language` | 12 | 12 Russian, 1 English (depends on your copy) |
@@ -72,7 +72,8 @@ The code is recompiled from one specific `default.xex`; other editions may not s
 
 A small homebrew between the HOME icon and the port, after
 [winenx-start](https://github.com/fungalspores/winenx-start): libnx framebuffer, the console's own font
-through FreeType, no SDL. It offers the NPC density only and copies every other line through untouched.
+through FreeType, no SDL. It offers the four settings that matter — resolution, NPC density, shadow
+cascades and the frame cap — and copies every other line through untouched.
 
 ## What we fixed
 

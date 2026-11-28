@@ -42,12 +42,29 @@ typedef struct
 
 static const option options[] =
 {
-    /* Only the NPC density: the one setting that changes how alive the city is. */
+    /* The four settings that actually change what you get: picture, city life,
+     * shadows and heat. Everything else is either fixed by the port or too
+     * technical to expose on a five-second screen. */
+    { "prototype", "proto_render_width", "Разрешение", "Resolution",
+      "Внутреннее, растягивается на экран. Меньше — быстрее и холоднее, но мыльнее.",
+      "Internal, scaled to the screen. Lower is faster and cooler but softer.",
+      { "640", "720", "960", "1280", NULL },
+      { "640x352", "720x400", "960x544", "1280x720", NULL }, "720" },
     { "prototype", "proto_npc_density", "Количество NPC", "NPC density",
       "Плотность пешеходов и машин. Меньше — быстрее и стабильнее, больше — живее.",
       "Pedestrian and traffic density. Lower is faster and steadier, higher is livelier.",
       { "0.0", "0.05", "0.10", "0.25", "0.50", NULL },
       { "выключено", "5%", "10%", "25%", "50%", NULL }, "0.10" },
+    { "prototype", "p2_native_shadow_max_cascades", "Тени", "Shadows",
+      "Каскады теней. Меньше — быстрее, больше — мягче и дороже.",
+      "Shadow cascades. Fewer is faster, more is softer and costlier.",
+      { "1", "2", "4", NULL },
+      { "1", "2", "4", NULL }, "2" },
+    { "prototype", "p2_min_frame_vblanks", "Потолок кадров", "Frame cap",
+      "30 Гц — ровнее и холоднее, 60 Гц — плавнее в меню.",
+      "30 Hz is steadier and cooler, 60 Hz is smoother in menus.",
+      { "1", "2", NULL },
+      { "60 Гц", "30 Гц", NULL }, "2" },
 };
 
 #define OPTION_COUNT ((int)(sizeof(options) / sizeof(options[0])))
@@ -293,8 +310,8 @@ static void draw_waiting( int seconds_left )
     draw_bar( 0, 0, 1280, 6, RED );
     draw_middle( 250, 44, WHITE, game_name );
     draw_middle( 292, 22, GREY, "Nintendo Switch · ReXGlue" );
-    draw_middle( 400, 32, RED, "Нажмите + — количество NPC" );
-    draw_middle( 438, 24, GREY, "Press + for NPC density" );
+    draw_middle( 400, 32, RED, "Нажмите + — настройки игры" );
+    draw_middle( 438, 24, GREY, "Press + for settings" );
     snprintf( line, sizeof(line), "Запуск через %d   ·   starting in %d", seconds_left, seconds_left );
     draw_middle( 530, 24, GREY, line );
     draw_channel();
